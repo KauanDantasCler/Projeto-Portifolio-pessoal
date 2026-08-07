@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #030303;
+    --surface: #0d0d0e;
+    --surface-strong: #111112;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #ffffff;
+    --accent-2: #d4d4d8;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: radial-gradient(circle at 15% 9%, rgba(255, 255, 255, 0.045), transparent 19%);
+  }
+
+  code, pre, .font-mono {
+    font-family: "Courier New", monospace;
+  }
+
+  ::selection {
+    background: white;
+    color: black;
+  }
+
+  .section-panel {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 120px rgba(56, 189, 248, 0.15), 0 0 40px rgba(139, 92, 246, 0.12);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #030303; }
+  ::-webkit-scrollbar-thumb { background: #3f3f46; border: 3px solid #030303; border-radius: 999px; }
 }
